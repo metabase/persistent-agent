@@ -15,7 +15,7 @@ The "Parallel" column indicates whether multiple instances can work on the proje
 
 PR text, commit messages, and code comments are read by coworkers. Detailed reasoning, investigation trails, hypotheses, and anything iterative (and often wrong) are for you and the user. These live in the task file, which already holds them. Keep the shared artifacts minimal so a reader isn't wading through notes meant for someone else, or misled when those notes turn out wrong. Once the work is ready to be presented to others, they should compose a good PR description themselves.
 
-- PR body: the issue/task it addresses, plus at most a one-line "what." No rationale, alternatives, hedging, or test logs.
+- PR body, unless instructed otherwise: the issue/task it addresses, plus at most a one-line "what." No rationale, alternatives, hedging, or test logs.
 - Commit messages: one terse line.
 - Code comments: sparse, matching surrounding density; explain only what the code can't say itself.
 

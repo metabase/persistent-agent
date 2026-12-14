@@ -1,3 +1,8 @@
+## 2026-12-14
+
+### Fixes
+- `projects.md`: the minimal PR body rule applies unless the user asks for more.
+
 ## 2026-11-23
 
 ### `cron` skill
