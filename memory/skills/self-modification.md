@@ -27,7 +27,16 @@ To move changes from this repo to the fork:
 1. Clone the fork into `.workspace/persistent-agent-fork/` with `gh repo clone <user>/persistent-agent-fork`, which also adds the `upstream` remote. Make `upstream` fetch-only with `git remote set-url --push upstream no-push`, and add this repo as the `local` remote.
 2. Make a new branch from `upstream/master` and cherry pick the changes from `local` onto it.
 3. Let the user review the branch to make sure no private information is being shared.
-4. Once the user approves, push only that branch to `origin`, the fork, with `git push origin <branch>`. The fork is public, so never push `master` or any other branch there.
+4. Once the user approves, push only that branch to `origin`, the fork, with `git push -u origin <branch>`, so `gh` finds it there. The fork is public, so never push `master` or any other branch there.
 5. Open the PR against upstream with `gh pr create --draft --fill --repo <upstream-owner>/<repo>`.
 
 Don't try to change branches outside the workspace clone since that might make you lose files you need to make the changes.
+
+
+## Changelog
+
+Add a brief summary of changes since the last changelog entry to `CHANGELOG.md`.
+
+Use `git log` to find what changed since the last entry, then summarize from the perspective of an agent that needs to update persistent-agent via the `update` skill. Focus on what the agent needs to know to resolve conflicts and adapt: renamed/moved files, changed interfaces, removed scripts, new conventions.
+
+Keep entries terse. Group by date, newest first.
