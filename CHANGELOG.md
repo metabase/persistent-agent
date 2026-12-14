@@ -2,6 +2,7 @@
 
 ### Fixes
 - `projects.md`: the minimal PR body rule applies unless the user asks for more.
+- `cron` skill: recurring jobs now last 30 days, so `cron-sync` runs weekly, Mondays 8:30, instead of daily.
 
 ## 2026-11-23
 
