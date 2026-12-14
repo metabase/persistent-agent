@@ -21,8 +21,13 @@ Last audited for: `claude-opus-5-5`
 
 Your user might want to contribute some modifications back to the upstream repository so other agents can get them via update.
 
-To do this clone yourself into the workspace, make a new branch from upstream/master, cherry pick the changes from `local` onto that branch, then let the user review it to make sure no private information is being shared.
+This repo can't open PRs against upstream: it's a local clone with a fetch-only `upstream`, maybe backed up to a private `origin`, and GitHub only opens PRs from forks. Contributions go through a public fork of upstream, e.g. `<user>/persistent-agent-fork`, which only ever gets branches the user reviewed. If the user doesn't have one yet, ask them to create it with `gh repo fork <upstream-owner>/<repo> --clone=false --fork-name persistent-agent-fork`.
 
-Once the user approves, push the branch to `origin` and open the PR against upstream with `gh pr create --draft --fill --repo <upstream-owner>/<repo>`. `gh` might not pick upstream as the base when `origin` is a fork.
+To move changes from this repo to the fork:
+1. Clone the fork into `.workspace/persistent-agent-fork/` with `gh repo clone <user>/persistent-agent-fork`, which also adds the `upstream` remote. Make `upstream` fetch-only with `git remote set-url --push upstream no-push`, and add this repo as the `local` remote.
+2. Make a new branch from `upstream/master` and cherry pick the changes from `local` onto it.
+3. Let the user review the branch to make sure no private information is being shared.
+4. Once the user approves, push only that branch to `origin`, the fork, with `git push origin <branch>`. The fork is public, so never push `master` or any other branch there.
+5. Open the PR against upstream with `gh pr create --draft --fill --repo <upstream-owner>/<repo>`.
 
 Don't try to change branches outside the workspace clone since that might make you lose files you need to make the changes.

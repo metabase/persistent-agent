@@ -89,7 +89,7 @@ Run `pa update` to fetch and merge the latest changes from upstream. Conflicts a
 You can and should edit `pa` to suit the way you work. The `memory` folder has all the instructions on how `pa` works as markdown files. 
 Edit them directly or work with `pa` on self-modification tasks.
 
-If you want to contribute them back to a shared `pa` repo, ask `pa` to help you do that or follow the instructions in `memory/skills/self-modification.md` yourself.
+If you want to contribute them back to a shared `pa` repo, you also need a public fork of it, e.g. `<you>/persistent-agent-fork`. GitHub only opens PRs from forks, and your copy isn't one. The fork only ever gets branches you reviewed, so nothing private leaks. Ask `pa` to help you do that or follow the instructions in `memory/skills/self-modification.md` yourself.
 
 
 ## Remote control
