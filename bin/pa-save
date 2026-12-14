@@ -9,6 +9,6 @@ else
   git commit -m "save: $(date -u +%Y-%m-%dT%H:%M:%SZ)" -- "${paths[@]}"
 fi
 
-if git remote get-url upstream >/dev/null 2>&1; then
+if git remote get-url origin >/dev/null 2>&1; then
   git push -q origin HEAD
 fi

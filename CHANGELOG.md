@@ -4,6 +4,10 @@
 - `projects.md`: the minimal PR body rule applies unless the user asks for more.
 - `cron` skill: recurring jobs now last 30 days, so `cron-sync` runs weekly, Mondays 8:30, instead of daily.
 
+### Install and contributing
+- `README.md`: install is a local clone whose `origin` becomes a fetch-only `upstream` (`git remote rename origin upstream`, `git remote set-url --push upstream no-push`). To back it up, add a private repo as `origin`. Don't use GitHub's fork button: a fork of a public repo is public.
+- `bin/pa-save`: pushes whenever `origin` exists; it used to also require `upstream`. Migration: if your `origin` is the public upstream repo, rename it to `upstream` and make it fetch-only before the next `pa save`, or it will try to push your memories and tasks there.
+
 ## 2026-11-23
 
 ### `cron` skill
