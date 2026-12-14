@@ -9,9 +9,27 @@ Read the [blog post](https://www.metabase.com/blog/persistent-agent) for motivat
 
 ## Installation
 
-You'll need to have to have [Claude Code](https://code.claude.com/docs/en/quickstart) installed. Then fork this repo, likely into a private repository. Now it’s your own thing to use and change, for personal use, work use, or both.
+You'll need to have to have [Claude Code](https://code.claude.com/docs/en/quickstart) installed. Then clone this repo locally, `cd` into it, and turn the origin into a fetch-only `upstream`. Now it’s your own thing to use and change, for personal use, work use, or both.
 
-Clone your fork locally and `cd` into it.
+```
+git clone git@github.com:metabase/persistent-agent.git
+cd persistent-agent
+git remote rename origin upstream
+git remote set-url --push upstream no-push
+```
+
+Your copy will hold your memories, tasks, and notes, so it shouldn't push to this public repo. Renaming its remote to `upstream` and disabling pushes to it keeps it only as the source of updates for `pa update`.
+
+To back it up, push it to a private GitHub repo.
+
+```
+gh repo create <you>/persistent-agent --private
+git remote add origin git@github.com:<you>/persistent-agent.git
+git push -u origin master
+```
+
+`pa save` then pushes to it.
+
 Run `bin/pa install` to add `pa` to your global `$PATH`. 
 You can call `pa` it from any folder, but it will always run in this folder.
 If you want to run multiple `pa`, or if you don't want a global install, you can use the local `bin/pa` instead of globally installed `pa`.
